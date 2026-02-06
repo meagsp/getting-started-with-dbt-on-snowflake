@@ -213,3 +213,5 @@ FROM @tasty_bytes_dbt_db.public.s3load/raw_pos/order_detail/;
 
 -- setup completion note
 SELECT 'tasty_bytes_dbt_db setup is now complete' AS note;
+
+create schema tasty_bytes_dbt_db.dev_meagan;
