@@ -215,3 +215,21 @@ FROM @tasty_bytes_dbt_db.public.s3load/raw_pos/order_detail/;
 SELECT 'tasty_bytes_dbt_db setup is now complete' AS note;
 
 create schema tasty_bytes_dbt_db.dev_meagan;
+
+CREATE OR alter TASK tasty_bytes_dbt_db.dev.run_prepped_data_dbt
+        WAREHOUSE=tasty_bytes_dbt_wh
+        SCHEDULE ='USING CRON */2 * * * * America/Los_Angeles'
+      AS
+  EXECUTE DBT PROJECT tasty_bytes_dbt_project ARGS='build --select +customer_loyalty_metrics --target dev';
+
+alter task tasty_bytes_dbt_db.dev.run_prepped_data_dbt resume;
+  show tasks
+
+
+  --notes 
+  -- logging appears to only work for scheduled tasks. Unclear what this means for calling the execute from other tools 
+  -- default example settings for tasks are run on a single model. Not good practice. 
+  -- no examples given on how to managing errors or alerting 
+  
+
+  use database ta

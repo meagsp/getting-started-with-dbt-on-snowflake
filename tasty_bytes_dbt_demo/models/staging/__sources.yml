@@ -74,6 +74,7 @@ sources:
       description: 'Location name'
       data_tests:
         - not_null
+        - unique
     - name: CITY
       description: 'City name'
       data_tests:
